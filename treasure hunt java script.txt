@@ -1,0 +1,86 @@
+let playerName = "Explorer";                                     
+let coins = 10;                                                  
+let health = 5;                                                  
+let score = 0;                                                   
+let hasKey = false;                                              
+let room = 1;                                                    
+let gameOver = false;                                            
+console.log("Starting Treasure Hunt...");                        
+while (room <= 6 && !gameOver) {                                 
+    console.log("Entering Room " + room);                        
+    if (room === 1) {                                            
+        console.log("A trap falls from the ceiling!");           
+        health -= 1;                                             
+        score += 5;                                              
+        if (health <= 0) {                                       
+            gameOver = true;                                     
+        }                                                        
+    } else if (room === 2) {                                     
+        console.log("You found a treasure chest!");              
+        coins += 20;                                             
+        score += 10;                                             
+    } else if (room === 3) {                                     
+        console.log("A merchant appears offering healing.");     
+        if (coins >= 5) {                                        
+            coins -= 5;                                         
+            health += 2;                                         
+        } else {                                                 
+            console.log("Not enough coins to buy healing.");     
+        }                                                        
+    } else if (room === 4) {                                     
+        console.log("A glowing puzzle tablet blocks the path."); 
+        let puzzleAnswer = "yes";                                
+        if (puzzleAnswer === "yes") {                            
+            console.log("Puzzle solved!");                       
+            score += 15;                                         
+            hasKey = true;                                       
+        } else {                                                 
+            console.log("Puzzle failed!");                       
+            health -= 2;                                         
+            if (health <= 0) {                                   
+                gameOver = true;                                 
+            }                                                    
+        }                                                        
+    } else if (room === 5) {                                     
+        console.log("A locked door blocks the exit.");           
+        if (hasKey) {                                            
+            console.log("You used the key to open the door.");   
+            score += 20;                                         
+        } else {                                                
+            console.log("You have no key. You lose 1 health.");  
+            health -= 1;                                         
+            if (health <= 0) {                                   
+                gameOver = true;                                 
+            }                                                    
+        }                                                        
+    } else if (room === 6) {                                     
+        console.log("A bonus room filled with coins!");          
+        coins += 30;                                             
+        score += 25;                                             
+    }                                                            
+    console.log("Stats: Health=" + health + " Coins=" + coins);  
+    room += 1;                                                   
+}                                                               
+let status = "WIN";                                              
+if (health <= 0) {                                               
+    status = "LOSE";                                             
+}                                                                
+if (coins < 0) {                                                 
+    status = "LOSE";                                             
+}                                                                
+if (score < 0) {                                                 
+    status = "LOSE";                                             
+}                                                                
+console.log(" ");                                                
+console.log("Treasure Hunt — Game Summary");                     
+console.log("Player Name: " + playerName);                       
+console.log("Final Coins: " + coins);                            
+console.log("Final Health: " + health);                          
+console.log("Final Score: " + score);                            
+console.log("Has Key: " + hasKey);                               
+console.log("Status: " + status);                                
+if (status === "WIN") {                                          
+    console.log("You escaped with treasure!");                   
+} else {                                                         
+    console.log("Your journey ends here...");                    
+}                                                                
